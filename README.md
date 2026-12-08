@@ -5,8 +5,8 @@
 ## 功能
 
 - 读取 `~/.grok/auth.json`，查询 Grok Build 每周剩余额度
-- **点角色**：额度气泡 + 随机表情 + 按压 / 音效 / 爱心特效
-- **点气泡**：切到「碎碎念」；再点换下一句
+- **点角色**：第 1 次显示额度，第 2–4 次碎碎念；之后只换表情（每次点击刷新 2 秒计时，停点满 2 秒才重置）
+- **点气泡**：同样按次数推进；超过 4 次后收起气泡，只换表情
 - 额度报错时气泡内可 **重连**
 - 可拖动（贴边吸附）；拖到屏幕左侧自动镜像
 - 约 30 秒自动换表情 + 特效
@@ -38,9 +38,10 @@ cursor余额插件/
     Install.ps1 / Uninstall.ps1
     installation.json                       # 本机安装信息（含绝对路径）
     runtime/                                # grok.mjs + watch.mjs
-    assets/                                 # 表情 / 音效 / 语录 / 特效图
+    assets/
+      expressions/                          # 表情图 + expressions.json
+      effects/ / press.wav / release.wav
     tests/
-  _archive/                                 # 非运行时：原图、缓存、一次性脚本
 ```
 
 个人数据：`%LOCALAPPDATA%\GrokNiangUsage\state`  

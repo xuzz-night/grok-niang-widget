@@ -21,7 +21,7 @@ if($CheckOnly){
 
 $null=New-Item -ItemType Directory -Path $dataDir -Force
 $config=[ordered]@{
-  version='1.0.0'
+  version='1.1.0'
   appDir=$appDir
   dataDir=$dataDir
   nodePath=$nodePath
@@ -75,6 +75,6 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='node.exe'"
   ForEach-Object { try{Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue}catch{} }
 
 Start-Process -FilePath (Join-Path $env:WINDIR 'System32\wscript.exe') -ArgumentList @('//nologo', $launchVbs) -WorkingDirectory $appDir
-Write-Output "Grok 娘 1.0.0 已安装。数据目录: $dataDir"
+Write-Output "Grok 娘 1.1.0 已安装。数据目录: $dataDir"
 Write-Output '请优先双击英文名 install.cmd / open.cmd（中文文件名在部分系统上会报找不到路径）。'
-Write-Output '用法: 点一下角色看剩余额度，再点一次看语录；每次点击随机换表情。'
+Write-Output '用法: 第1次点角色看额度，第2-4次看碎碎念；再点只换表情。停点满2秒后重新从额度开始。'

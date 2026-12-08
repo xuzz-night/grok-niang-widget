@@ -265,7 +265,20 @@ export function parseGrokCredits(buffer) {
 
 function planLabel(payload) {
   const plan = payload?.dominantPlan?.plan || payload?.subscriptions?.[0]?.plan || payload?.subscriptions?.[0]?.tier || null;
-  const labels = {supergrok: 'SuperGrok', grokpro: 'SuperGrok', premiumplus: 'Premium+', supergrokpro: 'SuperGrok Heavy'};
+  // Oct 2026: the $30 SuperGrok tier is sold as Premium. The API slug is still "supergrok".
+  const labels = {
+    supergrok: 'Premium',
+    grokpro: 'Premium',
+    subscriptiontiergrokpro: 'Premium',
+    premium: 'Premium',
+    plus: 'Plus',
+    super: 'Super',
+    ultra: 'Ultra',
+    premiumplus: 'Premium+',
+    subscriptiontierxpremiumplus: 'Premium+',
+    supergrokpro: 'Super',
+    supergrokheavy: 'Super',
+  };
   const normalized = String(plan || '').replace(/[^a-z]/gi, '').toLowerCase();
   return labels[normalized] || (plan ? String(plan) : null);
 }

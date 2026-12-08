@@ -73,7 +73,7 @@ test('Grok fetch uses the signed-in session without persisting the token', async
     });
     assert.equal(result.ok, true);
     assert.equal(result.remainingPercent, 87.5);
-    assert.equal(result.plan, 'SuperGrok');
+    assert.equal(result.plan, 'Premium');
     assert.equal(result.email, 'user@example.com');
     assert.equal(calls[0].authorization, 'Bearer secret-token');
     assert.equal(fs.readFileSync(path.join(grokHome, 'auth.json'), 'utf8').includes('secret-token'), true);
