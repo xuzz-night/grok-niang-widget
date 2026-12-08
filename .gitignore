@@ -1,0 +1,16 @@
+# Local install stamp (machine-specific absolute paths)
+app/installation.json
+
+# Archived processing dumps / sources (huge, not needed at runtime)
+_archive/
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+*.tmp
+__pycache__/
+*.pyc
+
+# Logs / local state accidentally copied
+*.log
+click-debug.log
